@@ -37,4 +37,18 @@ public class GestorBDFinanzas {
 			
 		}
 	}
+	
+	public void insertarPresupuesto(String mesAnio, double cantidad) {
+		String sqlInsertar = "INSERT OR IGNORE INTO PRESUPUESTO (MES_ANIO, CANTIDAD) VALUES (?,?)";
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING); 
+				PreparedStatement pstmt = con.prepareStatement(sqlInsertar)) {
+			pstmt.setString(1, mesAnio);
+			pstmt.setDouble(2, cantidad);
+			pstmt.executeUpdate();
+			
+			
+		} catch(Exception e) {
+			System.err.println("Error al insertar presupuesto: " + e.getMessage());
+		}
+	}
 }
