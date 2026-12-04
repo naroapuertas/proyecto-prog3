@@ -26,6 +26,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableCellRenderer;
 
 import domain.GestionAcademica;
@@ -43,6 +44,9 @@ public class PanelAcademico extends JPanel {
 	private JComboBox<Integer> cmbEstres;
 	private JButton btnAnadir;
 	private JTextField txtBuscar;
+	
+	private JLabel lblUrgentes;
+	private JLabel lblCuentaAtras;
  
 	public PanelAcademico(GestionAcademica gestion) {
 		this.gestion = gestion;
@@ -181,6 +185,44 @@ public class PanelAcademico extends JPanel {
 			}
 		});
 	}
+		
+		
+		
+		///4-12-2026 creo el hilo 1: con el objetivo de que sea el vigilante de entregas urgentes.Cada 5 segundos cuenta las tareas urgentes sin completar
+		private void iniciarHiloVigilante() {
+			Thread hiloVigilante = new Thread(new Runnable() {
+				@Override
+				public void run() {
+					while (true) {
+						int urgentes = 0;
+						for (Tarea t : gestion.getTareasOrdenadas()) {
+							if (!t.isCompletada() && t.getUrgencia() == Tarea.Urgencia.URGENTE) {
+								urgentes++;
+							}
+						}
+						final int total = urgentes;
+
+						//los componentes de Swing solo se tocan desde el hilo de Swing: invokeLater
+						SwingUtilities.invokeLater(() -> {
+							lblUrgentes.setText("Entregas urgentes (2 días o menos): " + total);
+							if (total > 0) {
+								lblUrgentes.setForeground(Color.RED);
+							} else {
+								lblUrgentes.setForeground(Color.BLACK);
+							}
+							tabla.repaint();
+						});
+
+						try {
+							Thread.sleep(5000);
+						} catch (InterruptedException e) {
+							e.printStackTrace();
+						}
+					}
+				}
+			});
+		}
+	
  
 	//vuelve a cargar la tabla con las tareas que coinciden con el texto de busqueda
 	private void actualizarTabla() {
