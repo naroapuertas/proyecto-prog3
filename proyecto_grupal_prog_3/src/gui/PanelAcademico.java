@@ -223,6 +223,13 @@ public class PanelAcademico extends JPanel {
 		}
 		
 		///5-12-2026 creo el hilo 2: con el objetivo de crear una cuenta atras hasta las proximas entregas
+		private void iniciarHiloCuentaAtras() {
+			Thread hiloCuentaAtras = new Thread(new Runnable() {
+				@Override
+				public void run() {
+					while (true) {
+						LocalDateTime ahora = LocalDateTime.now();
+						String texto = "No hay entregas pendientes";
 		
 		
 	
