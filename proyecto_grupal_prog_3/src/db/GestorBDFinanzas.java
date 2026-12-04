@@ -148,5 +148,23 @@ public class GestorBDFinanzas {
 		}
 	}
 	
+	//Para que al abrir la ventana recupere también el importe del presupuesto guardado en BD
+	public double obtenerCantidadPresupuesto(int idPresupuesto) {
+		double cantidad = 0;
+		String sql = "SELECT CANTIDAD FROM PRESUPUESTO WHERE ID = ?;";
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				PreparedStatement pstmt = con.prepareStatement(sql)) {
+			pstmt.setInt(1, idPresupuesto);
+			ResultSet rs = pstmt.executeQuery();
+			if (rs.next()) {
+				cantidad = rs.getDouble("CANTIDAD");
+			}
+			rs.close();
+		} catch (SQLException e) {
+			System.err.println("Error al obtener cantidad del presupuesto: " + e.getMessage());
+		}
+		return cantidad;
+	}
+	
 	
 }

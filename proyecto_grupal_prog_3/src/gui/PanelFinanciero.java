@@ -18,6 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import db.GestorBDFinanzas;
 import domain.Gasto.TipoGasto;
 import domain.GestionFinanciera;
 import domain.Gasto;
@@ -34,11 +35,33 @@ public class PanelFinanciero extends JPanel {
 	private static final long serialVersionUID = 1L;
 	
 	private GestionFinanciera gestion;
-
+	private GestorBDFinanzas gestorBD;
+	private int idPresupuestoActual;
+	private String mesAnioActual;
+	
 	public PanelFinanciero(GestionFinanciera gestion) {
 		super();
 		this.gestion = gestion;
+		//BD
+		//activamos la bd
+		this.gestorBD = new GestorBDFinanzas();
+		this.gestorBD.crearBBDD();
 		
+		//buscar el presupuesto de la fecha actual
+		this.mesAnioActual = LocalDate.now().toString().substring(0, 7);
+		this.idPresupuestoActual = gestorBD.obtenerIdPresupuesto(mesAnioActual);
+		
+		//saber si es nuevo presupuesto o ya estaba
+		if (idPresupuestoActual == -1) {
+			gestorBD.insertarPresupuesto(mesAnioActual, gestion.getPresupuestoMensual());
+			this.idPresupuestoActual = gestorBD.obtenerIdPresupuesto(mesAnioActual);
+		} else {
+			gestion.setPresupuestoMensual(gestorBD.obtenerCantidadPresupuesto(idPresupuestoActual));
+			for (Gasto g : gestorBD.obtenerGastos(idPresupuestoActual)) {
+				gestion.registrarGasto(g);
+			}
+		}
+		//LAYOUTS
 		//definimos tipo de layout
 		this.setLayout(new BorderLayout());
 		
@@ -166,6 +189,8 @@ public class PanelFinanciero extends JPanel {
 				TipoGasto tipoGasto = (TipoGasto) respuestaTipo.getSelectedItem();
 				Gasto nuevoGasto = new Gasto(conceptoGasto, tipoGasto, importeGasto, fechaGasto, respuestaEsFijo.isSelected());
 				gestion.registrarGasto(nuevoGasto);
+				//lo registramos en la BD
+				gestorBD.insertarGasto(nuevoGasto, idPresupuestoActual);
 				
 				//actualizamos los 3 labels del resumen
 				gastado.setText("Gastado: " + String.format("%.2f", gestion.getTotalGastado()));
@@ -208,7 +233,8 @@ public class PanelFinanciero extends JPanel {
 					double nuevoPresupuesto = Double.parseDouble(respuestaPresupuesto.getText());
 					
 					//si es <= 0 el setter de GestionFinanciera lanza IllegalArgumentException
-					gestion.setPresupuestoMensual(nuevoPresupuesto);
+					gestion.setPresupuestoMensual(nuevoPresupuesto);					
+					gestorBD.actualizarPresupuesto(idPresupuestoActual, nuevoPresupuesto);
 					
 					//actualizamos los 3 labels del resumen
 					gastado.setText("Gastado: " + String.format("%.2f", gestion.getTotalGastado()));
