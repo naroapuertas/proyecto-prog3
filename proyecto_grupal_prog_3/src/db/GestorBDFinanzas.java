@@ -14,12 +14,24 @@ public class GestorBDFinanzas {
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING); 
 				Statement stmt = con.createStatement()) {
 				
-			//crear tabla presupuesto
+			//crear tabla PRESUPUESTO
 			String sqlPresupuesto = "CREATE TABLE IF NOT EXISTS PRESUPUESTO ("
 					+ "ID INTEGER PRIMARY KEY AUTOINCREMENT, "
 					+ "MES_ANIO VARCHAR(20) NOT NULL UNIQUE, "
 					+ "CANTIDAD DECIMAL NOT NULL);";
 			stmt.execute(sqlPresupuesto);
+			
+			//tabla GASTO relacionada con PRESUPUESTO
+			String sqlGasto = "CREATE TABLE IF NOT EXISTS GASTO ("
+					+ "ID INTEGER PRIMARY KEY AUTOINCREMENT, "
+					+ "CONCEPTO VARCHAR(50) NOT NULL, "
+					+ "TIPO VARCHAR(20) NOT NULL, "
+					+ "PRECIO DECIMAL NOT NULL, "
+					+ "FECHA DATE NOT NULL, "
+					+ "ES_FIJO INT NOT NULL, "
+					+ "ID_PRESUPUESTO INT, "
+					+ "FOREIGN KEY (ID_PRESUPUESTO) REFERENCES PRESUPUESTO(ID));";
+			stmt.execute(sqlGasto);
 			
 		} catch(Exception e) {
 			
