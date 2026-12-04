@@ -14,7 +14,9 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
@@ -230,6 +232,31 @@ public class PanelAcademico extends JPanel {
 					while (true) {
 						LocalDateTime ahora = LocalDateTime.now();
 						String texto = "No hay entregas pendientes";
+						
+						for (Tarea t : gestion.getTareasOrdenadas()) {
+							LocalDateTime limite = t.getFechaLimite().atTime(23, 59, 59);
+							if (!t.isCompletada() && limite.isAfter(ahora)) {
+								Duration d = Duration.between(ahora, limite);
+								texto = "Próxima entrega: " + t.getNombre() + " - quedan " + d.toDays() + " d "
+										+ String.format("%02d h %02d min %02d s", d.toHours() % 24, d.toMinutes() % 60,
+												d.getSeconds() % 60);
+								break;
+							}
+						}
+
+						final String textoFinal = texto;
+						lblCuentaAtras.setText(texto);
+
+						try {
+							Thread.sleep(1000);
+						} catch (InterruptedException e) {
+							e.printStackTrace();
+						}
+					}
+				}
+			});
+		}
+						
 		
 		
 	
