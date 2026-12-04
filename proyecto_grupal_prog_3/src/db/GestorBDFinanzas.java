@@ -3,6 +3,7 @@ package db;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.Statement;
 
 public class GestorBDFinanzas {
@@ -44,11 +45,26 @@ public class GestorBDFinanzas {
 				PreparedStatement pstmt = con.prepareStatement(sqlInsertar)) {
 			pstmt.setString(1, mesAnio);
 			pstmt.setDouble(2, cantidad);
-			pstmt.executeUpdate();
-			
-			
+			pstmt.executeUpdate();	
 		} catch(Exception e) {
 			System.err.println("Error al insertar presupuesto: " + e.getMessage());
 		}
+	}
+	
+	public int obtenerIdPresupuesto(String mesAnio) {
+		int idPresupuesto = -1;
+		String sqlObtenerId = "SELECT ID FROM PRESUPUESTO WHERE MES_ANIO = ?";
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING); 
+				PreparedStatement pstmt = con.prepareStatement(sqlObtenerId)) {
+			pstmt.setString(1, mesAnio);	
+			ResultSet rs = pstmt.executeQuery();
+				if(rs.next()) {
+					idPresupuesto = rs.getInt("ID");
+				}
+				rs.close();
+		} catch(Exception e) {
+			System.err.println("Error al insertar presupuesto: " + e.getMessage());
+		}
+		return idPresupuesto;
 	}
 }
