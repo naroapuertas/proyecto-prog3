@@ -4,7 +4,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
+
+import domain.Gasto;
 
 public class GestorBDFinanzas {
 	protected static final String DATABASE_FILE = "resources/db/sims_universitario.db";
@@ -34,8 +37,8 @@ public class GestorBDFinanzas {
 					+ "FOREIGN KEY (ID_PRESUPUESTO) REFERENCES PRESUPUESTO(ID));";
 			stmt.execute(sqlGasto);
 			
-		} catch(Exception e) {
-			
+		} catch(SQLException e) {
+			System.err.println("Error al crear la base de datos: " + e.getMessage());
 		}
 	}
 	
@@ -46,7 +49,7 @@ public class GestorBDFinanzas {
 			pstmt.setString(1, mesAnio);
 			pstmt.setDouble(2, cantidad);
 			pstmt.executeUpdate();	
-		} catch(Exception e) {
+		} catch(SQLException e) {
 			System.err.println("Error al insertar presupuesto: " + e.getMessage());
 		}
 	}
@@ -58,13 +61,32 @@ public class GestorBDFinanzas {
 				PreparedStatement pstmt = con.prepareStatement(sqlObtenerId)) {
 			pstmt.setString(1, mesAnio);	
 			ResultSet rs = pstmt.executeQuery();
-				if(rs.next()) {
-					idPresupuesto = rs.getInt("ID");
+			if(rs.next()) {
+				idPresupuesto = rs.getInt("ID");
 				}
-				rs.close();
-		} catch(Exception e) {
-			System.err.println("Error al insertar presupuesto: " + e.getMessage());
+			rs.close();
+		} catch(SQLException e) {
+			System.err.println("Error al obtener ID del presupuesto: " + e.getMessage());
 		}
 		return idPresupuesto;
+	}
+	
+	public void insertarGasto(Gasto gasto, int idPresupuesto) {
+		String sqlInsertar = "INSERT INTO GASTO (CONCEPTO, TIPO, PRECIO, FECHA, ES_FIJO, ID_PRESUPUESTO) VALUES (?, ?, ?, ?, ?, ?);";		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING); 
+				PreparedStatement pstmt = con.prepareStatement(sqlInsertar)) {
+			
+			pstmt.setString(1, gasto.getConcepto());
+			pstmt.setString(2, gasto.getTipo().name());
+			pstmt.setDouble(3, gasto.getPrecio());
+			pstmt.setString(4, gasto.getFecha().toString());
+			pstmt.setInt(5, gasto.isEsFijo() ? 1 : 0);
+			pstmt.setInt(6, idPresupuesto);
+			
+			pstmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			System.err.println("Error al insertar gasto: " + e.getMessage());
+		}
 	}
 }
