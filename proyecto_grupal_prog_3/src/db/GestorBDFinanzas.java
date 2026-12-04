@@ -17,8 +17,8 @@ public class GestorBDFinanzas {
 			//crear tabla presupuesto
 			String sqlPresupuesto = "CREATE TABLE IF NOT EXISTS PRESUPUESTO ("
 					+ "ID INTEGER PRIMARY KEY AUTOINCREMENT, "
-					+ "MES_ANIO TEXT NOT NULL UNIQUE, "
-					+ "CANTIDAD REAL NOT NULL);";
+					+ "MES_ANIO VARCHAR(20) NOT NULL UNIQUE, "
+					+ "CANTIDAD DECIMAL NOT NULL);";
 			stmt.execute(sqlPresupuesto);
 			
 		} catch(Exception e) {
