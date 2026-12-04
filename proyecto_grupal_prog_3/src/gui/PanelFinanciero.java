@@ -87,6 +87,8 @@ public class PanelFinanciero extends JPanel {
 				JLabel etiqueta = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
 				if (value != null) {
 					TipoGasto tipoOpcion = (TipoGasto) value;
+					String ruta = "resources/images/" + tipoOpcion.name().toLowerCase() + ".png";
+					System.out.println("Ruta: [" + ruta + "] | Existe: " + new java.io.File(ruta).exists() + " | Bytes: " + new java.io.File(ruta).length());
 					//tamaño de la imagen del png, modificar
 					etiqueta.setIcon(new ImageIcon(new ImageIcon("resources/images/" + tipoOpcion.name().toLowerCase() + ".png").getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH)));
 				}

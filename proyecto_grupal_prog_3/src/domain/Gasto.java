@@ -6,6 +6,8 @@ import java.time.LocalDate;
 
 public class Gasto {
 	
+	private int id;
+	
 	private String concepto;
 	
 	public enum TipoGasto {
@@ -98,6 +100,14 @@ public class Gasto {
 	public String toString() {
 		return "Gasto [concepto=" + concepto + ", tipo=" + tipo + ", precio=" + precio + ", fecha=" + fecha
 				+ ", esFijo=" + esFijo + "]";
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
 	}
 	
 }
