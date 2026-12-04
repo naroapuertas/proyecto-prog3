@@ -6,8 +6,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import domain.Gasto;
+import domain.Gasto.TipoGasto;
 
 public class GestorBDFinanzas {
 	protected static final String DATABASE_FILE = "resources/db/sims_universitario.db";
@@ -88,5 +92,32 @@ public class GestorBDFinanzas {
 		} catch (SQLException e) {
 			System.err.println("Error al insertar gasto: " + e.getMessage());
 		}
+	}
+	
+	public List<Gasto> obtenerGastos(int idPresupuesto) {
+		List<Gasto> gastos = new ArrayList<>();
+		String sqlSelect = "SELECT ID, CONCEPTO, TIPO, PRECIO, FECHA, ES_FIJO FROM GASTO WHERE ID_PRESUPUESTO = ?;";		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING); 
+				PreparedStatement pstmt = con.prepareStatement(sqlSelect)) {
+			
+			pstmt.setInt(1, idPresupuesto);	
+			ResultSet rs = pstmt.executeQuery();
+			
+			while (rs.next()) {
+				String concepto = rs.getString("CONCEPTO");
+				TipoGasto tipo = TipoGasto.valueOf(rs.getString("TIPO"));
+				double precio = rs.getDouble("PRECIO");
+				LocalDate fecha = LocalDate.parse(rs.getString("FECHA"));
+				boolean esFijo = rs.getInt("ES_FIJO") == 1;
+				
+				Gasto g = new Gasto(concepto, tipo, precio, fecha, esFijo);
+				gastos.add(g);
+			}
+			rs.close();
+			
+		} catch (SQLException e) {
+			System.err.println("Error al obtener los gastos: " + e.getMessage());
+		}
+		return gastos;
 	}
 }
