@@ -218,7 +218,13 @@ public class PanelAcademico extends JPanel {
 				}
 
 			});
+			hiloVigilante.setDaemon(true);
+			hiloVigilante.start();
 		}
+		
+		///5-12-2026 creo el hilo 2: con el objetivo de crear una cuenta atras hasta las proximas entregas
+		
+		
 	
  
 	//vuelve a cargar la tabla con las tareas que coinciden con el texto de busqueda
