@@ -120,4 +120,33 @@ public class GestorBDFinanzas {
 		}
 		return gastos;
 	}
+	
+	public void actualizarPresupuesto(int idPresupuesto, double nuevaCantidad) {
+		String sqlUpdate = "UPDATE PRESUPUESTO SET CANTIDAD = ? WHERE ID = ?;";
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING); 
+				PreparedStatement pstmt = con.prepareStatement(sqlUpdate)) {
+			
+			pstmt.setDouble(1, nuevaCantidad);
+			pstmt.setInt(2, idPresupuesto);
+			pstmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			System.err.println("Error al actualizar el presupuesto: " + e.getMessage());
+		}
+	}
+	
+	public void borrarGasto(int idGasto) {
+		String sqlDelete = "DELETE FROM GASTO WHERE ID = ?;";	
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING); 
+				PreparedStatement pstmt = con.prepareStatement(sqlDelete)) {
+			
+			pstmt.setInt(1, idGasto);
+			pstmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			System.err.println("Error al borrar el gasto: " + e.getMessage());
+		}
+	}
+	
+	
 }
