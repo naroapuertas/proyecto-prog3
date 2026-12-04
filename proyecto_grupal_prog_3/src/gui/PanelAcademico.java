@@ -200,18 +200,14 @@ public class PanelAcademico extends JPanel {
 								urgentes++;
 							}
 						}
-						final int total = urgentes;
 
-						//los componentes de Swing solo se tocan desde el hilo de Swing: invokeLater
-						SwingUtilities.invokeLater(() -> {
-							lblUrgentes.setText("Entregas urgentes (2 días o menos): " + total);
-							if (total > 0) {
-								lblUrgentes.setForeground(Color.RED);
-							} else {
-								lblUrgentes.setForeground(Color.BLACK);
-							}
-							tabla.repaint();
-						});
+						lblUrgentes.setText("Entregas urgentes (2 días o menos): " + urgentes);
+						if (urgentes > 0) {
+							lblUrgentes.setForeground(Color.RED);
+						} else {
+							lblUrgentes.setForeground(Color.BLACK);
+						}
+						tabla.repaint();
 
 						try {
 							Thread.sleep(5000);
@@ -220,6 +216,7 @@ public class PanelAcademico extends JPanel {
 						}
 					}
 				}
+
 			});
 		}
 	
