@@ -38,6 +38,16 @@ public class Tarea {
 			this.completada = false;
 		}
 	 
+		public long getId() {
+			return id;
+		}
+
+
+		public void setId(long id) {
+			this.id = id;
+		}
+
+
 		//getters y setters
 		public String getAsignatura() {
 			return asignatura;
