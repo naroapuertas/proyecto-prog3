@@ -13,6 +13,8 @@ public class GestionAcademica {
  
 	//puntos de rendimiento 
 	private static final double PENALIZACION_VENCIDA = 15;
+	
+	private GestorBD gestorBD;
 
 	public GestionAcademica() {
 		this.listaTareas = new ArrayList<Tarea>();
