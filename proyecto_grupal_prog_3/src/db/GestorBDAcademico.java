@@ -29,5 +29,15 @@ public class GestorBDAcademico {
 			e.printStackTrace();
 		}
 	}
+	
+	public void closeBD() {
+		if (con != null) {
+			try {
+				con.close();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+		}
+	}
 
 }
