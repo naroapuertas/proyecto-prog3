@@ -11,6 +11,8 @@ public class Tarea {
 		private LocalDate fechaLimite;
 		private int nivelEstres; //de 1 a 5
 		private boolean completada;
+		
+		private long id;
 	 
 		//niveles de urgencia: los usara el renderer de la JTable para pintar de rojo, amarillo o verde
 		public enum Urgencia {
