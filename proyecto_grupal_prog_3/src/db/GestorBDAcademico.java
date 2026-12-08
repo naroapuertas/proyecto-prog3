@@ -140,5 +140,15 @@ public class GestorBDAcademico {
 				e.printStackTrace();
 			}
 		}
+		///BORRAR DE LA TABLA LA TAREA CUYO id RECIBE (de momento no se usa en la ventana)
+		public void borrarTarea(long id) {
+			String sql = "DELETE FROM Tarea WHERE id = ?;";
+			try (PreparedStatement ps = con.prepareStatement(sql);) {
+				ps.setLong(1, id);
+				ps.execute();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+		}
 
 }
