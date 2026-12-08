@@ -17,25 +17,9 @@ public class GestionAcademica {
 
 
 	public GestionAcademica() {
-		//creamos la base de datos (si no existe) y cargamos las tareas guardadas
-		this.gestorBD = new GestorBDFinanzas();
-		gestorBD.initBD("resources/db/academico.db");
-		gestorBD.crearTablas();
-		this.listaTareas = new ArrayList<Tarea>(gestorBD.obtenerTareas());
+		this.listaTareas=new ArrayList<Tarea>();
 
-		//solo la primera vez (base de datos vacia) metemos las tareas de prueba
-		if (listaTareas.isEmpty()) {
-			cargarDatosPrueba();
-		}
-		
-		
-	}
-		
-		
-				
-		
-		
-	private void cargarDatosPrueba() {
+	
 		LocalDate hoy = LocalDate.now();
 		listaTareas.add(new Tarea("Programación de aplicaciones", "Prototipo 1 GUI", hoy.plusDays(1), 4));
 		listaTareas.add(new Tarea("Bases de Datos", "Actividad diagrama E-R", hoy.plusDays(2), 3));
@@ -50,6 +34,7 @@ public class GestionAcademica {
 		listaTareas.add(hecha);
 		listaTareas.add(new Tarea("Estadística", "Cuestionario 1", hoy.minusDays(1), 1));			
 	}
+	
 				
 	
 		
