@@ -123,5 +123,22 @@ public class GestorBDAcademico {
 			}
 			return lTareas;
 		}
+		///MODIFICAR EN LA BASE DE DATOS SI UNA TAREA ESTA COMPLETADA (la busca por su id)
+		public void actualizarCompletada(Tarea t) {
+			String sql = "UPDATE Tarea SET completada = ? WHERE id = ?;";
+			try {
+				PreparedStatement ps = con.prepareStatement(sql);
+				if (t.isCompletada()) {
+					ps.setInt(1, 1);
+				} else {
+					ps.setInt(1, 0);
+				}
+				ps.setLong(2, t.getId());
+				ps.execute();
+				ps.close();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+		}
 
 }

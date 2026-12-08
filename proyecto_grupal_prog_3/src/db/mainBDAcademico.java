@@ -8,7 +8,7 @@ import domain.Tarea;
 public class mainBDAcademico {
 	public static void main(String[] args) {
 		GestorBDAcademico gestor = new GestorBDAcademico();
-		gestor.initBD("data/academico.db"); // Crea la carpeta 'data' y el archivo si no existen
+		gestor.initBD("data/academico.db"); 
 		gestor.crearTablas();
 
 		Tarea t1 = new Tarea("Programación", "Terminar BD", LocalDate.now().plusDays(3), 4);
