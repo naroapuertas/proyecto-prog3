@@ -13,34 +13,46 @@ public class GestionAcademica {
 	
 	private ArrayList<Tarea> listaTareas;
 	private static final double PENALIZACION_VENCIDA = 15; //puntos de rendimiento
-	
+	private GestorBDFinanzas gestorBD;
 
 
 	public GestionAcademica() {
+		//creamos la base de datos (si no existe) y cargamos las tareas guardadas
+		this.gestorBD = new GestorBDFinanzas();
+		gestorBD.initBD("resources/db/academico.db");
+		gestorBD.crearTablas();
+		this.listaTareas = new ArrayList<Tarea>(gestorBD.obtenerTareas());
+
+		//solo la primera vez (base de datos vacia) metemos las tareas de prueba
+		if (listaTareas.isEmpty()) {
+			cargarDatosPrueba();
+		}
+		
+		
+	}
 		
 		
 				
 		
 		
-				private void cargarDatosPrueba() {
-				LocalDate hoy = LocalDate.now();
-				listaTareas.add(new Tarea("Programación de aplicaciones", "Prototipo 1 GUI", hoy.plusDays(1), 4));
-				listaTareas.add(new Tarea("Bases de Datos", "Actividad diagrama E-R", hoy.plusDays(2), 3));
-				listaTareas.add(new Tarea("Estadística", "Actividad CA1", hoy.plusDays(5), 2));
-				listaTareas.add(new Tarea("Telemática", "Examen Wireshark", hoy.plusDays(6), 5));
-				listaTareas.add(new Tarea("Visualización de Datos", "Dashboard Power BI", hoy.plusDays(15), 3));
-				listaTareas.add(new Tarea("Ciencia de Datos", "Informe de análisis", hoy.plusDays(25), 2));
+	private void cargarDatosPrueba() {
+		LocalDate hoy = LocalDate.now();
+		listaTareas.add(new Tarea("Programación de aplicaciones", "Prototipo 1 GUI", hoy.plusDays(1), 4));
+		listaTareas.add(new Tarea("Bases de Datos", "Actividad diagrama E-R", hoy.plusDays(2), 3));
+		listaTareas.add(new Tarea("Estadística", "Actividad CA1", hoy.plusDays(5), 2));
+		listaTareas.add(new Tarea("Telemática", "Examen Wireshark", hoy.plusDays(6), 5));
+		listaTareas.add(new Tarea("Visualización de Datos", "Dashboard Power BI", hoy.plusDays(15), 3));
+		listaTareas.add(new Tarea("Ciencia de Datos", "Informe de análisis", hoy.plusDays(25), 2));
 		 
-				//una ya completada y otra vencida para poder probar el calculo del rendimiento
-				Tarea hecha = new Tarea("Bases de Datos", "Examen tipo test", hoy.minusDays(3), 3);
-				hecha.setCompletada(true);
-				listaTareas.add(hecha);
-				listaTareas.add(new Tarea("Estadística", "Cuestionario 1", hoy.minusDays(1), 1));
-		
-				
+		//una ya completada y otra vencida para poder probar el calculo del rendimiento
+		Tarea hecha = new Tarea("Bases de Datos", "Examen tipo test", hoy.minusDays(3), 3);
+		hecha.setCompletada(true);
+		listaTareas.add(hecha);
+		listaTareas.add(new Tarea("Estadística", "Cuestionario 1", hoy.minusDays(1), 1));			
 	}
 				
 	
+		
 	
 		public ArrayList<Tarea> getListaTareas() {
 			return listaTareas;
