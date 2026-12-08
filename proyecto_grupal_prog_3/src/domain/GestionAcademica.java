@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
+import db.GestorBDFinanzas;
+
 public class GestionAcademica {
 	
 	
@@ -13,12 +15,16 @@ public class GestionAcademica {
  
 	//puntos de rendimiento 
 	private static final double PENALIZACION_VENCIDA = 15;
+	
 
 
 	public GestionAcademica() {
 		this.listaTareas = new ArrayList<Tarea>();
 		
-		//añadimos tareas de prueba (las fechas son relativas a hoy para que se vean los tres colores)
+				
+		
+		
+				private void cargarDatosPrueba() {
 				LocalDate hoy = LocalDate.now();
 				listaTareas.add(new Tarea("Programación de aplicaciones", "Prototipo 1 GUI", hoy.plusDays(1), 4));
 				listaTareas.add(new Tarea("Bases de Datos", "Actividad diagrama E-R", hoy.plusDays(2), 3));
@@ -33,8 +39,9 @@ public class GestionAcademica {
 				listaTareas.add(hecha);
 				listaTareas.add(new Tarea("Estadística", "Cuestionario 1", hoy.minusDays(1), 1));
 		
-		
+				
 	}
+				
 	
 	
 		public ArrayList<Tarea> getListaTareas() {
