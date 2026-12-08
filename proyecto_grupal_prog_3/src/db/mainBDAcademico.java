@@ -33,6 +33,26 @@ public class mainBDAcademico {
 		System.out.println("2. Tareas insertadas:");
 		System.out.println("   -> ID asignado a t1: " + t1.getId());
 		System.out.println("   -> ID asignado a t2: " + t2.getId() + "\n");
+		
+		// 3. Obtener y mostrar tareas
+		System.out.println("3. Tareas actuales en la BD:");
+		List<Tarea> tareas = gestor.obtenerTareas();
+		for (Tarea t : tareas) {
+				System.out.println("   - [" + t.getId() + "] " + t.getAsignatura() + ": " + t.getNombre()
+				+ " | Fecha: " + t.getFechaLimite() + " | Estrés: " + t.getNivelEstres()
+				+ " | Completada: " + t.isCompletada());
+				}
+				System.out.println();
+
+		// 4. Actualizar estado de completada de la primera tarea
+		t1.setCompletada(true);
+		gestor.actualizarCompletada(t1);
+		System.out.println("4. Tarea 1 marcada como completada. Comprobando en BD:");
+		for (Tarea t : gestor.obtenerTareas()) {
+				if (t.getId() == t1.getId()) {
+					System.out.println("   -> Estado en BD de '" + t.getNombre() + "': completada = " + t.isCompletada() + "\n");
+				}
+			}
 	}
 
 }
