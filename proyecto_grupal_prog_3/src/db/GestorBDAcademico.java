@@ -7,6 +7,9 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import domain.Tarea;
 
@@ -91,6 +94,33 @@ public class GestorBDAcademico {
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
+		}
+		///DEVUELVE UN ARRAYLIST CON TODAS LAS TAREAS QUE HAYA EN LA BASE DE DATOS
+		public List<Tarea> obtenerTareas() {
+			List<Tarea> lTareas = new ArrayList<Tarea>();
+			String sql = "SELECT * FROM Tarea;";
+			try {
+				PreparedStatement ps = con.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery(); //aqui se guarda el resultado de la SELECT
+				while (rs.next()) {
+					long id = rs.getLong(1);
+					String asignatura = rs.getString(2);
+					String nombre = rs.getString(3);
+					LocalDate fecha = LocalDate.parse(rs.getString(4)); //String pasado a LocalDate
+					int nivelEstres = rs.getInt(5);
+					int completada = rs.getInt(6);
+
+					Tarea t = new Tarea(asignatura, nombre, fecha, nivelEstres);
+					t.setId(id);
+					t.setCompletada(completada == 1);
+					lTareas.add(t);
+				}
+				rs.close();
+				ps.close();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return lTareas;
 		}
 
 }

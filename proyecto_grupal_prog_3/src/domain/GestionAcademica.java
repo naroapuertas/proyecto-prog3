@@ -12,14 +12,12 @@ public class GestionAcademica {
 	
 	
 	private ArrayList<Tarea> listaTareas;
- 
-	//puntos de rendimiento 
-	private static final double PENALIZACION_VENCIDA = 15;
+	private static final double PENALIZACION_VENCIDA = 15; //puntos de rendimiento
 	
 
 
 	public GestionAcademica() {
-		this.listaTareas = new ArrayList<Tarea>();
+		
 		
 				
 		
