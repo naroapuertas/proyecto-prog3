@@ -1,6 +1,6 @@
 package db;
 
-import java.beans.Statement;
+import java.sql.Statement;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -20,8 +20,7 @@ public class GestorBDAcademico {
 	///metodo que realiza la conexion con la base de datos
 	public void initBD(String nombreBD) {
 		con = null;
-
-		//si la carpeta de la base de datos no existe la creamos
+		
 		File dir = new File(nombreBD).getParentFile();
 		if (dir != null && !dir.exists()) {
 			dir.mkdirs();
@@ -51,6 +50,7 @@ public class GestorBDAcademico {
 	///IF NOT EXISTS: si la tabla ya existe no se vuelve a crear, asi los datos se conservan
 	///la fecha se guarda como texto (aaaa-mm-dd) y completada como 0 o 1 porque SQLite no tiene boolean
 	public void crearTablas() {
+		
 		String sql = "CREATE TABLE IF NOT EXISTS Tarea ("
 				+ "id INTEGER PRIMARY KEY AUTOINCREMENT,"
 				+ "asignatura TEXT,"
@@ -66,6 +66,7 @@ public class GestorBDAcademico {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
+		
 	}
 	
 	///INSERTAR EN LA TABLA LA INFORMACION DE UNA TAREA
@@ -73,7 +74,7 @@ public class GestorBDAcademico {
 		public void insertarTarea(Tarea t) {
 			String sql = "INSERT INTO Tarea(asignatura,nombre,fechaLimite,nivelEstres,completada)VALUES(?,?,?,?,?);";
 			try {
-				PreparedStatement ps = con.prepareStatement(sql);
+				PreparedStatement ps = con.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS);
 				ps.setString(1, t.getAsignatura());
 				ps.setString(2, t.getNombre());
 				ps.setString(3, t.getFechaLimite().toString()); //LocalDate pasada a String
