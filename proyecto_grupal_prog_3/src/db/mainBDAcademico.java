@@ -52,7 +52,17 @@ public class mainBDAcademico {
 				if (t.getId() == t1.getId()) {
 					System.out.println("   -> Estado en BD de '" + t.getNombre() + "': completada = " + t.isCompletada() + "\n");
 				}
-			}
+		}
+		
+		
+		// 5. Borrar la segunda tarea
+		gestor.borrarTarea(t2.getId());
+		System.out.println("5. Tarea 2 borrada. Tareas restantes en la BD: " + gestor.obtenerTareas().size());
+
+		// 6. Cerrar conexión
+		gestor.closeBD();
+		System.out.println("6. Conexión cerrada correctamente.");
+		
 	}
 
 }
