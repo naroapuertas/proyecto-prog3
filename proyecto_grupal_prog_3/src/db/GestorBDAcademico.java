@@ -73,7 +73,7 @@ public class GestorBDAcademico {
 		public void insertarTarea(Tarea t) {
 			String sql = "INSERT INTO Tarea(asignatura,nombre,fechaLimite,nivelEstres,completada)VALUES(?,?,?,?,?);";
 			try {
-				PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+				PreparedStatement ps = con.prepareStatement(sql);
 				ps.setString(1, t.getAsignatura());
 				ps.setString(2, t.getNombre());
 				ps.setString(3, t.getFechaLimite().toString()); //LocalDate pasada a String
