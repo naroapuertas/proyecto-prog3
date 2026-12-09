@@ -1,10 +1,7 @@
 //NAROA PUERTAS ZORRILLA
 package domain;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
-
-import domain.Gasto.TipoGasto;
 
 public class GestionFinanciera {
 	

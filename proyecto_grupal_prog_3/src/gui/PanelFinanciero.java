@@ -29,32 +29,31 @@ import javax.swing.JList;
 //nuestro panel financiero
 public class PanelFinanciero extends JPanel {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	
 	private GestionFinanciera gestion;
 	private GestorBDFinanzas gestorBD;
 	private int idPresupuestoActual;
 	private String mesAnioActual;
+	private int idUsuario;
 	
-	public PanelFinanciero(GestionFinanciera gestion) {
+	public PanelFinanciero(GestionFinanciera gestion, int idUsuario) {
 		super();
 		this.gestion = gestion;
-		//BD
+		this.idUsuario = idUsuario;
+		//BD		this.idPresupuestoActual = gestorBD.obtenerIdPresupuesto(mesAnioActual, idUsuario);
 		//activamos la bd
 		this.gestorBD = new GestorBDFinanzas();
 		this.gestorBD.crearBBDD();
 		
 		//buscar el presupuesto de la fecha actual
 		this.mesAnioActual = LocalDate.now().toString().substring(0, 7);
-		this.idPresupuestoActual = gestorBD.obtenerIdPresupuesto(mesAnioActual);
+		this.idPresupuestoActual = gestorBD.obtenerIdPresupuesto(mesAnioActual, idUsuario);
 		
 		//saber si es nuevo presupuesto o ya estaba
 		if (idPresupuestoActual == -1) {
-			gestorBD.insertarPresupuesto(mesAnioActual, gestion.getPresupuestoMensual());
-			this.idPresupuestoActual = gestorBD.obtenerIdPresupuesto(mesAnioActual);
+			gestorBD.insertarPresupuesto(mesAnioActual, gestion.getPresupuestoMensual(), idUsuario);
+			this.idPresupuestoActual = gestorBD.obtenerIdPresupuesto(mesAnioActual, idUsuario);
 		} else {
 			gestion.setPresupuestoMensual(gestorBD.obtenerCantidadPresupuesto(idPresupuestoActual));
 			for (Gasto g : gestorBD.obtenerGastos(idPresupuestoActual)) {

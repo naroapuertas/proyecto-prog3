@@ -27,7 +27,7 @@ import javax.swing.ToolTipManager;
 
 import domain.GestionAcademica;
 import domain.GestionFinanciera;
-
+import domain.Usuario;
 public class VentanaPrincipal extends JPanel {
 
     private static final long serialVersionUID = 1L;
@@ -52,7 +52,7 @@ public class VentanaPrincipal extends JPanel {
 
     private final transient HiloDesgasteEmocional hiloDesgaste;
 
-    public VentanaPrincipal() {
+    public VentanaPrincipal(Usuario usuario) {
         setLayout(new BorderLayout(10, 10));
 
         // NORTH: título
@@ -65,7 +65,7 @@ public class VentanaPrincipal extends JPanel {
         panelCartas.add(crearMenu(), MENU);
         panelCartas.add(crearPantalla(new PanelBienestar(this)), BIENESTAR);
         panelCartas.add(crearPantalla(new PanelAcademico(gestionAcademica)), ACADEMICO);
-        panelCartas.add(crearPantalla(new PanelFinanciero(gestionFinanciera)), FINANZAS);
+        panelCartas.add(crearPantalla(new PanelFinanciero(gestionFinanciera, usuario.getId())), FINANZAS);
         add(panelCartas, BorderLayout.CENTER);
 
         // SOUTH: las tres barras de estado, centradas (se ven siempre, en cualquier pantalla)

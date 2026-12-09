@@ -11,8 +11,9 @@ public class mainBDFinanzas {
 		GestorBDFinanzas gestor = new GestorBDFinanzas();
 		gestor.crearBBDD();
 
-		gestor.insertarPresupuesto("2026-12", 500.0);
-		int idPres = gestor.obtenerIdPresupuesto("2026-12");
+		//ahora el presupuesto es de un usuario (usamos el 1 para probar)
+		gestor.insertarPresupuesto("2026-12", 500.0, 1);
+		int idPres = gestor.obtenerIdPresupuesto("2026-12", 1);
 
 		gestor.insertarGasto(new Gasto("Compra semanal", TipoGasto.COMIDA, 45.50, LocalDate.now(), false), idPres);
 		System.out.println("Gastos guardados: " + gestor.obtenerGastos(idPres).size());
