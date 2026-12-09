@@ -63,7 +63,7 @@ public class PanelAcademico extends JPanel {
 		btnAnadir = new JButton("Añadir");
 		
 		//iconos de combo box
-				//ponemos una imagen en cada opcion del desplegable: resources/images/estres1.png, estres2.png...
+				//ponemos una imagen en cada opcion del desplegable: 
 				cmbEstres.setRenderer(new DefaultListCellRenderer() {
 					@Override
 					public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
@@ -220,7 +220,7 @@ public class PanelAcademico extends JPanel {
 				}
 
 			});
-			hiloVigilante.setDaemon(true);
+			
 			hiloVigilante.start();
 		}
 		
