@@ -17,12 +17,7 @@ public class GestionFinanciera {
 		this.listaGastos = new ArrayList<Gasto>();
 		this.presupuestoMensual = 300;
 		
-		//añadimos gastos de prueba
-		listaGastos.add(new Gasto("Bocata",TipoGasto.COMIDA, 2.60, LocalDate.now(), false ));
-		listaGastos.add(new Gasto("Gym",TipoGasto.SALUD, 39.90, LocalDate.now(), true ));
-		listaGastos.add(new Gasto("Fotocopias",TipoGasto.ACADEMICO, 4.50, LocalDate.now(), false ));
-		listaGastos.add(new Gasto("Cine",TipoGasto.OCIO, 6.90, LocalDate.now(), false ));
-	}
+		}
 	
 	//generamos getters/setters de los atributos
 	public double getPresupuestoMensual() {
