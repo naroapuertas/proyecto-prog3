@@ -1,6 +1,16 @@
 package gui;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.text.ParseException;
+import javax.swing.JComponent;
+import javax.swing.JFormattedTextField;
+import javax.swing.text.MaskFormatter;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
@@ -10,6 +20,7 @@ import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -17,6 +28,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 import db.GestorBDFinanzas;
 import domain.Gasto.TipoGasto;
@@ -26,6 +38,8 @@ import java.awt.Component;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.ImageIcon;
 import javax.swing.JList;
+import java.awt.Color;
+import java.awt.Cursor;
 //nuestro panel financiero
 public class PanelFinanciero extends JPanel {
 
@@ -63,9 +77,16 @@ public class PanelFinanciero extends JPanel {
 		//LAYOUTS
 		//definimos tipo de layout
 		this.setLayout(new BorderLayout());
+		//margen alrededor para que no quede todo pegado al borde
+		this.setBorder(BorderFactory.createEmptyBorder(10, 30, 20, 30));
 		
 		//escribimos el titulo en un jlabel
 		JLabel titulo = new JLabel("Módulo financiero");
+		//lo ponemos centrado, grande y en negrita
+		titulo.setHorizontalAlignment(SwingConstants.CENTER);
+		titulo.setFont(new Font("SansSerif", Font.BOLD, 26));
+		//color del titulo (mostaza oscuro
+		titulo.setForeground(new Color(150, 110, 0));
 		
 		//añadimos titulo al jpanel, arriba
 		this.add(titulo, BorderLayout.NORTH);	
@@ -84,19 +105,30 @@ public class PanelFinanciero extends JPanel {
 		panelResumen.add(restante);
 		panelResumen.add(porcentaje);
 		
-		//y añadimos el panel2 al panel principal
-		this.add(panelResumen, BorderLayout.CENTER);
+		//letra mas grande y un borde con titulo para el resumen
+		Font fuenteResumen = new Font("SansSerif", Font.PLAIN, 20);
+		gastado.setFont(fuenteResumen);
+		restante.setFont(fuenteResumen);
+		porcentaje.setFont(fuenteResumen);
+		pintarRestante(restante);
+		panelResumen.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createTitledBorder("Resumen del mes"),
+				BorderFactory.createEmptyBorder(10, 20, 10, 20)));
 		
 		//CUESTIONARIO DE LA PARTE WEST
 		
 		//creamos el panel, queremos dos columnas(nombre pregunta y respuesta) y 5 filas(5 datos)
 		JPanel panelCuestionario = new JPanel(new GridLayout(6, 2));
+		//borde con titulo para el cuestionario
+		panelCuestionario.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createTitledBorder("Nuevo gasto"),
+				BorderFactory.createEmptyBorder(10, 10, 10, 10)));
 		
 		//vamos añadiendo las opciones
 		JLabel concepto = new JLabel("Concepto");
 		panelCuestionario.add(concepto);
-		JTextField respuestaConcepto = new JTextField();
-		panelCuestionario.add(respuestaConcepto);
+		JTextField respuestaConcepto = new JTextField(15);
+		panelCuestionario.add(envolver(respuestaConcepto));
 		JLabel tipo = new JLabel("Tipo");
 		panelCuestionario.add(tipo);
 		JComboBox<TipoGasto> respuestaTipo = new JComboBox<>(TipoGasto.values());
@@ -118,24 +150,46 @@ public class PanelFinanciero extends JPanel {
 			}
 		});
 		
-		panelCuestionario.add(respuestaTipo);
+		panelCuestionario.add(envolver(respuestaTipo));
 		JLabel importe = new JLabel("Importe");
 		panelCuestionario.add(importe);
-		JTextField respuestaImporte = new JTextField();
-		panelCuestionario.add(respuestaImporte);
+		JTextField respuestaImporte = new JTextField(8);
+		panelCuestionario.add(envolver(respuestaImporte));
 		JLabel fecha = new JLabel("Fecha");
 		panelCuestionario.add(fecha);
-		JTextField respuestaFecha = new JTextField();
-		panelCuestionario.add(respuestaFecha);
+		JFormattedTextField respuestaFecha = crearCampoFecha();
+		panelCuestionario.add(envolver(respuestaFecha));
+		//mensajitos de ayuda al pasar el raton por encima
+		respuestaConcepto.setToolTipText("Por ejemplo: Bocata, Gimnasio, Libros...");
+		respuestaImporte.setToolTipText("Usa punto para los decimales, por ejemplo 12.5");
+		respuestaFecha.setToolTipText("Formato aaaa-mm-dd, no puede ser futura");
+		
 		JLabel esFijo = new JLabel("Es fijo");
 		panelCuestionario.add(esFijo);
 		JCheckBox respuestaEsFijo = new JCheckBox();
-		panelCuestionario.add(respuestaEsFijo);
+		respuestaEsFijo.setToolTipText("Márcalo si se repite cada mes (alquiler, gimnasio...)");
+		panelCuestionario.add(envolver(respuestaEsFijo));
 		JLabel vacio = new JLabel(" ");
 		panelCuestionario.add(vacio);
 		JButton botonRegistrarGasto = new JButton("Registrar gasto");
-		panelCuestionario.add(botonRegistrarGasto);
-		this.add(panelCuestionario, BorderLayout.WEST);
+		//boton amarillo como el de finanzas del menu, en negrita y con la mano al pasar el raton
+		botonRegistrarGasto.setBackground(new Color(255, 240, 150));
+		botonRegistrarGasto.setFont(botonRegistrarGasto.getFont().deriveFont(Font.BOLD));
+		botonRegistrarGasto.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		panelCuestionario.add(envolver(botonRegistrarGasto));
+		//PANEL CENTRAL: cuestionario a la izquierda y resumen a la derecha, los dos en medio de la pantalla
+		//GridBagLayout centra lo que metemos en medio del espacio libre
+		JPanel panelCentral = new JPanel(new GridBagLayout());
+		GridBagConstraints gbc = new GridBagConstraints();
+		//separacion entre las dos cajas
+		gbc.insets = new Insets(0, 25, 0, 25);
+		//las dos cajas con la misma altura
+		gbc.fill = GridBagConstraints.VERTICAL;
+		//ancho fijo para el resumen (si no cambia de tamaño al salir el texto del raton)
+		panelResumen.setPreferredSize(new Dimension(420, 0));
+		panelCentral.add(panelCuestionario, gbc);
+		panelCentral.add(panelResumen, gbc);
+		this.add(panelCentral, BorderLayout.CENTER);
 		botonRegistrarGasto.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -194,6 +248,7 @@ public class PanelFinanciero extends JPanel {
 				//actualizamos los 3 labels del resumen
 				gastado.setText("Gastado: " + String.format("%.2f", gestion.getTotalGastado()));
 				restante.setText("Restante: " + String.format("%.2f", gestion.getRestante()));
+				pintarRestante(restante);
 				porcentaje.setText("Porcentaje: " + String.format("%.2f", gestion.getPorcentajeRestante()));
 				
 				//dejamos el formulario limpio
@@ -216,7 +271,7 @@ public class PanelFinanciero extends JPanel {
 		JLabel presupuesto = new JLabel("Presupuesto mensual:");
 		JTextField respuestaPresupuesto = new JTextField("" + gestion.getPresupuestoMensual(), 8);
 		JButton botonFijarPresupuesto = new JButton("Fijar presupuesto");
-		
+		botonFijarPresupuesto.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		//como cada zona solo guarda un componente, los metemos en un panel y añadimos el panel abajo
 		JPanel panelSur = new JPanel();
 		panelSur.add(presupuesto);
@@ -238,6 +293,7 @@ public class PanelFinanciero extends JPanel {
 					//actualizamos los 3 labels del resumen
 					gastado.setText("Gastado: " + String.format("%.2f", gestion.getTotalGastado()));
 					restante.setText("Restante: " + String.format("%.2f", gestion.getRestante()));
+					pintarRestante(restante);
 					porcentaje.setText("Porcentaje: " + String.format("%.2f", gestion.getPorcentajeRestante()));
 					JOptionPane.showMessageDialog(null, "Presupuesto mensual actualizado", "Presupuesto", JOptionPane.INFORMATION_MESSAGE);
 				} catch (NumberFormatException ex) {
@@ -275,5 +331,41 @@ public class PanelFinanciero extends JPanel {
 			}
 		});
  
+	}
+	
+
+	//metemos el componente en un panel con FlowLayout para que no ocupe toda la celda del GridLayout
+	private JPanel envolver(JComponent componente) {
+		JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+		panel.add(componente);
+		return panel;
+	}
+	
+	//IAG (herramienta: Claude)
+	//ADAPTADO
+	//campo de fecha con mascara aaaa-mm-dd (# = solo numeros, los guiones ya vienen puestos)
+	private JFormattedTextField crearCampoFecha() {
+		JFormattedTextField campo;
+		try {
+			MaskFormatter mascara = new MaskFormatter("####-##-##");
+			mascara.setPlaceholderCharacter('_');
+			campo = new JFormattedTextField(mascara);
+		} catch (ParseException e) {
+			System.err.println("Error al crear la máscara de la fecha: " + e.getMessage());
+			campo = new JFormattedTextField();
+		}
+		campo.setColumns(8);
+		//si la fecha esta a medias no la cambia sola, asi salta nuestro mensaje de error
+		campo.setFocusLostBehavior(JFormattedTextField.PERSIST);
+		campo.setText(LocalDate.now().toString());
+		return campo;
+	}
+	//si nos queda dinero el restante sale en verde, si nos hemos pasado en rojo
+	private void pintarRestante(JLabel restante) {
+		if (gestion.getRestante() < 0) {
+			restante.setForeground(Color.RED);
+		} else {
+			restante.setForeground(new Color(0, 150, 0));
+		}
 	}
 }
