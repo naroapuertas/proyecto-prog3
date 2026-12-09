@@ -37,15 +37,16 @@ public class HiloAnalisisGastos extends Thread {
 				total += g.getPrecio();
 			}
 			
-			//actualizamos la barra (la GUI siempre desde el hilo de swing con invokeLater)
-			int progreso = (i + 1) * 100 / meses.size();
-			SwingUtilities.invokeLater(() -> barra.setValue(progreso));
-			
-			//pausa para que se vea avanzar la barra
-			try {
-				Thread.sleep(500);
-			} catch (InterruptedException e) {
-				return;
+			//cada mes avanza la barra en 10 pasitos para que se vea cargar
+			for (int paso = 1; paso <= 10; paso++) {
+				int progreso = (i * 10 + paso) * 100 / (meses.size() * 10);
+				//la GUI siempre desde el hilo de swing con invokeLater
+				SwingUtilities.invokeLater(() -> barra.setValue(progreso));
+				try {
+					Thread.sleep(150);
+				} catch (InterruptedException e) {
+					return;
+				}
 			}
 		}
 		
