@@ -104,7 +104,7 @@ public class GestorBDAcademico {
 				PreparedStatement ps = con.prepareStatement(sql);
 				ResultSet rs = ps.executeQuery(); //aqui se guarda el resultado de la SELECT
 				while (rs.next()) {
-					long id = rs.getLong(1);
+					int id = rs.getInt(1);
 					String asignatura = rs.getString(2);
 					String nombre = rs.getString(3);
 					LocalDate fecha = LocalDate.parse(rs.getString(4)); //String pasado a LocalDate
@@ -123,6 +123,7 @@ public class GestorBDAcademico {
 			}
 			return lTareas;
 		}
+		
 		///MODIFICAR EN LA BASE DE DATOS SI UNA TAREA ESTA COMPLETADA (la busca por su id)
 		public void actualizarCompletada(Tarea t) {
 			String sql = "UPDATE Tarea SET completada = ? WHERE id = ?;";
