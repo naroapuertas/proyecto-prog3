@@ -27,6 +27,7 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
@@ -277,7 +278,28 @@ public class PanelFinanciero extends JPanel {
 		panelSur.add(presupuesto);
 		panelSur.add(respuestaPresupuesto);
 		panelSur.add(botonFijarPresupuesto);
+		
+		//HILO: boton para sumar lo gastado en todos los meses y barra para ver como avanza
+		JButton botonAnalizar = new JButton("Analizar historial");
+		botonAnalizar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		JProgressBar barraAnalisis = new JProgressBar(0, 100);
+		barraAnalisis.setStringPainted(true);
+		panelSur.add(botonAnalizar);
+		panelSur.add(barraAnalisis);
 		this.add(panelSur, BorderLayout.SOUTH);
+		
+		//EVENTO DEL BOTON ANALIZAR: lanzamos el hilo
+		botonAnalizar.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				//desactivamos el boton para que no se lancen dos hilos a la vez (el hilo lo vuelve a activar al acabar)
+				botonAnalizar.setEnabled(false);
+				barraAnalisis.setValue(0);
+				HiloAnalisisGastos hilo = new HiloAnalisisGastos(gestorBD, idUsuario, barraAnalisis, botonAnalizar);
+				//start() y no run(): con run() se ejecutaria en este mismo hilo y la ventana se congelaria
+				hilo.start();
+			}
+		});
 		
 		//EVENTO DEL BOTON FIJAR PRESUPUESTO
 		botonFijarPresupuesto.addActionListener(new ActionListener() {
