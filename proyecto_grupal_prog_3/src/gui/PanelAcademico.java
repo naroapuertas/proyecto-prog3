@@ -87,6 +87,21 @@ public class PanelAcademico extends JPanel {
 		panelFormulario.add(cmbEstres);
 		panelFormulario.add(btnAnadir);
 		add(panelFormulario, BorderLayout.NORTH);
+		
+		
+		
+		/// SUR: panel inferior para mostrar la información de los hilos
+		JPanel panelSur = new JPanel(new BorderLayout());
+		lblUrgentes = new JLabel("Entregas urgentes (2 días o menos): 0");
+		lblCuentaAtras = new JLabel("Calculando próxima entrega...");
+
+		panelSur.add(lblUrgentes, BorderLayout.WEST);
+		panelSur.add(lblCuentaAtras, BorderLayout.EAST);
+		add(panelSur, BorderLayout.SOUTH);
+
+				
+		iniciarHiloVigilante();
+		iniciarHiloCuentaAtras();
  
 		//CENTRO: tabla
 		JPanel panelCentro = new JPanel(new BorderLayout());
@@ -255,7 +270,7 @@ public class PanelAcademico extends JPanel {
 					}
 				}
 			});
-		}
+			 hiloCuentaAtras.start();		}
 						
 		
 		
