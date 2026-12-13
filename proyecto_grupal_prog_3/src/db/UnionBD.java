@@ -219,6 +219,17 @@ public class UnionBD {
 			return lTareas;
 		}
 		
+		public void actualizarCompletada(Tarea t) {
+			String sql = "UPDATE TAREA SET COMPLETADA = ? WHERE ID = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, t.isCompletada() ? 1 : 0);
+				ps.setLong(2, t.getId());
+				ps.executeUpdate();
+			} catch (SQLException e) {
+				System.err.println("Error al actualizar tarea: " + e.getMessage());
+			}
+		}
+		
 		
 		
 	
