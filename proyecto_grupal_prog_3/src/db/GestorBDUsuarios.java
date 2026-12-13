@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.io.File;
 
 import domain.Usuario;
 
@@ -20,6 +21,8 @@ public class GestorBDUsuarios {
 	
 	//crear tabla USUARIO (el nombre de usuario no se puede repetir, por eso UNIQUE)
 	public void crearTablaUsuarios() {
+		//si la carpeta de la BD no existe (por ejemplo al clonar el repositorio) la creamos
+		new File("resources/db").mkdirs();
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
 				Statement stmt = con.createStatement()) {
 			

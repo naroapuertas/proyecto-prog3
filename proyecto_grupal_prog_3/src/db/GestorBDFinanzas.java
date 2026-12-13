@@ -1,6 +1,7 @@
 package db;
 
 import java.sql.Connection;
+import java.io.File;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,6 +20,8 @@ public class GestorBDFinanzas {
 
 	// crear db
 	public void crearBBDD() {
+		//si la carpeta de la BD no existe (por ejemplo al clonar el repositorio) la creamos
+		new File("resources/db").mkdirs();
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING); Statement stmt = con.createStatement()) {
 
 			// si la tabla PRESUPUESTO es la antigua (sin ID_USUARIO) la borramos junto con
