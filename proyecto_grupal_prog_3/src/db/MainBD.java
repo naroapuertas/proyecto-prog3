@@ -1,7 +1,10 @@
 package db;
 
 import java.io.File;
+import java.time.LocalDate;
+import java.util.List;
 
+import domain.Tarea;
 import domain.Usuario;
 
 public class MainBD {
@@ -27,7 +30,24 @@ public class MainBD {
 		System.out.println("Salud mental actualizada en BD: " + u.getSaludMental() + "\n");
 		
 		/// PRUEBA 2: ACADEMICO (Tareas del usuario)
+		Tarea t1 = new Tarea("Programacion III", "Unificar base de datos", LocalDate.of(2026, 12, 18), 4);
+		Tarea t2 = new Tarea("Calculo", "Ejercicios tema 4", LocalDate.of(2026, 12, 22), 2);
+		gestor.insertarTarea(t1, u.getId());
+		gestor.insertarTarea(t2, u.getId());
+
+		t1.setCompletada(true);
+		gestor.actualizarCompletada(t1);
+
+		List<Tarea> tareas = gestor.obtenerTareas(u.getId());
+		System.out.println("Tareas del usuario (" + tareas.size() + "):");
+		for (Tarea t : tareas) {
+			System.out.println(" - [" + t.getId() + "] " + t.getAsignatura() + ": " + t.getNombre() + " -> Completada: " + t.isCompletada());
+		}
+
+		gestor.borrarTarea(t2.getId());
+		System.out.println("Tareas tras borrar una: " + gestor.obtenerTareas(u.getId()).size() + "\n");
 		
+		/// PRUEBA 3: FINANZAS (Presupuesto y gastos del usuario)
 	}
 
 }
