@@ -2,8 +2,10 @@ package db;
 
 import java.io.File;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
+import domain.Actividad;
 import domain.Gasto;
 import domain.Gasto.TipoGasto;
 import domain.Tarea;
@@ -19,7 +21,7 @@ public class MainBD {
 		
 		GestorBD gestor = new GestorBD();
 		gestor.crearTablas();
-		System.out.println("=== 1. TABLAS CREADAS CORRECTAMENTE ===\n");
+		//System.out.println("=== 1. TABLAS CREADAS CORRECTAMENTE ===\n");
 		
 		
 		/// PRUEBA 1: USUARIOS (Registro, login y salud mental)
@@ -68,6 +70,22 @@ public class MainBD {
 		System.out.println("Gastos tras borrar uno: " + gestor.obtenerGastos(idPres).size() + "\n");
 		
 		/// PRUEBA 4: BIENESTAR (Actividades del usuario)
+		Actividad a1 = new Actividad("Salir a correr", "Deporte", 15, LocalDateTime.now());
+		Actividad a2 = new Actividad("Ver una pelicula", "Ocio", 10, LocalDateTime.now());
+		gestor.insertarActividad(a1, u.getId());
+		gestor.insertarActividad(a2, u.getId());
+
+		gestor.actualizarNombreActividad(a1.getId(), "Correr 5 km");
+
+		List<Actividad> actividades = gestor.obtenerActividades(u.getId());
+		System.out.println("Actividades de bienestar (" + actividades.size() + "):");
+		for (Actividad a : actividades) {
+			System.out.println(" - [" + a.getId() + "] " + a.getNombre() + " (" + a.getCategoria() + ", +" + a.getImpactoBienestar() + ")");
+		}
+
+		gestor.borrarActividad(a2.getId());
+		System.out.println("Actividades tras borrar una: " + gestor.obtenerActividades(u.getId()).size());
+		//System.out.println("\n=== TODO FUNCIONA CORRECTAMENTE ===");
 	}
 
 }
