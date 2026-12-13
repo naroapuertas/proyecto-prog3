@@ -416,10 +416,26 @@ public class UnionBD {
 			return lista;
 		}
 		
+		public void actualizarNombreActividad(int idActividad, String nuevoNombre) {
+			String sql = "UPDATE ACTIVIDAD SET NOMBRE = ? WHERE ID = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setString(1, nuevoNombre);
+				ps.setInt(2, idActividad);
+				ps.executeUpdate();
+			} catch (SQLException e) {
+				System.err.println("Error al actualizar actividad: " + e.getMessage());
+			}
+		}
 		
-		
-		
-	
-	
+		public void borrarActividad(int idActividad) {
+			String sql = "DELETE FROM ACTIVIDAD WHERE ID = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, idActividad);
+				ps.executeUpdate();
+			} catch (SQLException e) {
+				System.err.println("Error al borrar actividad: " + e.getMessage());
+			}
+		}
+
 
 }
