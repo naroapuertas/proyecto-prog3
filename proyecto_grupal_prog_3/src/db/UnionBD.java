@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import domain.Gasto;
 import domain.Tarea;
 import domain.Usuario;
 
@@ -293,6 +294,44 @@ public class UnionBD {
 				ps.executeUpdate();
 			} catch (SQLException e) {
 				System.err.println("Error al actualizar presupuesto: " + e.getMessage());
+			}
+		}
+		
+		public List<String> obtenerMesesUsuario(int idUsuario) {
+			List<String> meses = new ArrayList<>();
+			String sql = "SELECT MES_ANIO FROM PRESUPUESTO WHERE ID_USUARIO = ? ORDER BY MES_ANIO;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, idUsuario);
+				try (ResultSet rs = ps.executeQuery()) {
+					while (rs.next()) {
+						meses.add(rs.getString("MES_ANIO"));
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al obtener meses: " + e.getMessage());
+			}
+			return meses;
+		}
+		
+		public void insertarGasto(Gasto gasto, int idPresupuesto) {
+			String sql = "INSERT INTO GASTO (CONCEPTO, TIPO, PRECIO, FECHA, ES_FIJO, ID_PRESUPUESTO) VALUES (?, ?, ?, ?, ?, ?);";
+			try (Connection con = conectar();
+					PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+				ps.setString(1, gasto.getConcepto());
+				ps.setString(2, gasto.getTipo().name());
+				ps.setDouble(3, gasto.getPrecio());
+				ps.setString(4, gasto.getFecha().toString());
+				ps.setInt(5, gasto.isEsFijo() ? 1 : 0);
+				ps.setInt(6, idPresupuesto);
+				ps.executeUpdate();
+
+				try (ResultSet rs = ps.getGeneratedKeys()) {
+					if (rs.next()) {
+						gasto.setId(rs.getInt(1));
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al insertar gasto: " + e.getMessage());
 			}
 		}
 		
