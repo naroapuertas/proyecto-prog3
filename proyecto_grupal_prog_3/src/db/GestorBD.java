@@ -21,7 +21,7 @@ import domain.Gasto.TipoGasto;
 import domain.Tarea;
 import domain.Usuario;
 
-public class UnionBD {
+public class GestorBD {
 	private static final String RUTA_BD = "resources/db/sims_universitario.db";
 	private static final String URL = "jdbc:sqlite:" + RUTA_BD;
 	private static final int SALUD_MENTAL_INICIAL = 50;
