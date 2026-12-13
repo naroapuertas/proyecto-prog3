@@ -1,9 +1,33 @@
 package db;
 
+import java.io.File;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
 public class UnionBD {
 	private static final String RUTA_BD = "resources/db/sims_universitario.db";
 	private static final String URL = "jdbc:sqlite:" + RUTA_BD;
 	private static final int SALUD_MENTAL_INICIAL = 50;
+	
+	/// Metodo para obtener la conexion a la unica base de datos de la aplicacion
+		public static Connection conectar() throws SQLException {
+			File dir = new File(RUTA_BD).getParentFile();
+			if (dir != null && !dir.exists()) {
+				dir.mkdirs();
+			}
+			try {
+				Class.forName("org.sqlite.JDBC");
+			} catch (ClassNotFoundException e) {
+				throw new SQLException("No se encuentra el driver SQLite en el Build Path.", e);
+			}
+			Connection con = DriverManager.getConnection(URL);
+			try (Statement st = con.createStatement()) {
+				st.execute("PRAGMA foreign_keys = ON;");
+			}
+			return con;
+		}
 	
 	
 
