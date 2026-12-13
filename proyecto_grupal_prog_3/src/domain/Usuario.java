@@ -1,30 +1,34 @@
-// MIREN BENITEZ RUIZ
-
+//MIREN BENITEZ RUIZ
 package domain;
 
 public class Usuario {
+ private int id;
+ private String nombre;
+ private String nombreUsuario;
+ private int saludMental; // 0 a 100
 
-    private int id;
-    private String nombre;
-    private int saludMental; // 0 a 100
 
-    public Usuario(int id, String nombre, int saludMental) {
-        this.id = id;
-        this.nombre = nombre;
-        this.saludMental = saludMental;
-    }
+ public Usuario(int id, String nombre, int saludMental) {
+     this.id = id;
+     this.nombre = nombre;
+     this.saludMental = saludMental;
+ }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+ public Usuario(int id, String nombreUsuario) {
+     super();
+     this.id = id;
+     this.nombreUsuario = nombreUsuario;
+ }
 
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+ public int getId() { return id; }
+ public void setId(int id) { this.id = id; }
 
-    public int getSaludMental() { return saludMental; }
-    public void setSaludMental(int saludMental) { this.saludMental = saludMental; }
+ public String getNombre() { return nombre; }
+ public void setNombre(String nombre) { this.nombre = nombre; }
 
-    @Override
-    public String toString() {
-        return nombre + " (salud mental: " + saludMental + "%)";
-    }
+ public String getNombreUsuario() { return nombreUsuario; }
+ public void setNombreUsuario(String nombreUsuario) { this.nombreUsuario = nombreUsuario; }
+
+ public int getSaludMental() { return saludMental; }
+ public void setSaludMental(int saludMental) { this.saludMental = saludMental; }
 }
