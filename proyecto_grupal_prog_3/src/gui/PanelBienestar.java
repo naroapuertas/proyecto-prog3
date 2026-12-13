@@ -73,6 +73,7 @@ public class PanelBienestar extends JPanel {
         form.add(comboCategoria);
         form.add(new JLabel("Impacto positivo (puntos):"));
         form.add(spinnerImpacto);
+        comboCategoria.setRenderer(IconosBienestar.renderizadorLista());
         return form;
     }
 
@@ -97,6 +98,7 @@ public class PanelBienestar extends JPanel {
             }
         };
         tabla.getColumnModel().getColumn(2).setCellRenderer(renderPuntos);
+        tabla.getColumnModel().getColumn(1).setCellRenderer(IconosBienestar.renderizadorTabla());
 
         JScrollPane scroll = new JScrollPane(tabla);
         scroll.setBorder(BorderFactory.createTitledBorder("Historial de actividades"));
