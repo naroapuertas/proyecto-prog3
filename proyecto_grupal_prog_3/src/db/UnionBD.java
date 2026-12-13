@@ -11,6 +11,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import domain.Usuario;
+
 public class UnionBD {
 	private static final String RUTA_BD = "resources/db/sims_universitario.db";
 	private static final String URL = "jdbc:sqlite:" + RUTA_BD;
@@ -132,6 +134,26 @@ public class UnionBD {
 			} catch (NoSuchAlgorithmException e) {
 				return contrasena;
 			}
+		}
+		
+		
+		public Usuario comprobarLogin(String nombreUsuario, String contrasena) {
+			String sql = "SELECT ID, NOMBRE_USUARIO, SALUD_MENTAL FROM USUARIO WHERE NOMBRE_USUARIO = ? AND CONTRASENA = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setString(1, nombreUsuario);
+				ps.setString(2, cifrarContrasena(contrasena));
+				try (ResultSet rs = ps.executeQuery()) {
+					if (rs.next()) {
+						// Nota: Si tu constructor de Usuario es solo (id, nombre), usa ese y luego setSaludMental
+						Usuario u = new Usuario(rs.getInt("ID"), rs.getString("NOMBRE_USUARIO"));
+						u.setSaludMental(rs.getInt("SALUD_MENTAL"));
+						return u;
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error en login: " + e.getMessage());
+			}
+			return null;
 		}
 	
 	
