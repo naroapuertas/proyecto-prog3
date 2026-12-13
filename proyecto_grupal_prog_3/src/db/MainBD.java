@@ -25,6 +25,9 @@ public class MainBD {
 		gestor.actualizarSaludMental(u.getId(), 75);
 		u = gestor.comprobarLogin("sofia_m", "1234");
 		System.out.println("Salud mental actualizada en BD: " + u.getSaludMental() + "\n");
+		
+		/// PRUEBA 2: ACADEMICO (Tareas del usuario)
+		
 	}
 
 }
