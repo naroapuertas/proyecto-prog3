@@ -242,6 +242,33 @@ public class UnionBD {
 		}
 		
 		/// 3. SECCION FINANZAS (Presupuestos y Gastos)
+		public void insertarPresupuesto(String mesAnio, double cantidad, int idUsuario) {
+			String sql = "INSERT OR IGNORE INTO PRESUPUESTO (MES_ANIO, CANTIDAD, ID_USUARIO) VALUES (?, ?, ?);";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setString(1, mesAnio);
+				ps.setDouble(2, cantidad);
+				ps.setInt(3, idUsuario);
+				ps.executeUpdate();
+			} catch (SQLException e) {
+				System.err.println("Error al insertar presupuesto: " + e.getMessage());
+			}
+		}
+		
+		public int obtenerIdPresupuesto(String mesAnio, int idUsuario) {
+			String sql = "SELECT ID FROM PRESUPUESTO WHERE MES_ANIO = ? AND ID_USUARIO = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setString(1, mesAnio);
+				ps.setInt(2, idUsuario);
+				try (ResultSet rs = ps.executeQuery()) {
+					if (rs.next()) {
+						return rs.getInt("ID");
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al obtener ID presupuesto: " + e.getMessage());
+			}
+			return -1;
+		}
 		
 		
 	
