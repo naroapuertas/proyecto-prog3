@@ -1,3 +1,4 @@
+//NAROA PUERTAS ZORRILLA
 package gui;
 
 import java.awt.BorderLayout;
@@ -278,6 +279,33 @@ public class PanelFinanciero extends JPanel {
 		panelSur.add(presupuesto);
 		panelSur.add(respuestaPresupuesto);
 		panelSur.add(botonFijarPresupuesto);
+		//BORRAR: quita el ultimo gasto registrado (de la lista y de la BD)
+		JButton botonBorrarUltimo = new JButton("Borrar último gasto");
+		botonBorrarUltimo.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		panelSur.add(botonBorrarUltimo);
+		botonBorrarUltimo.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				if (gestion.getListaGastos().isEmpty()) {
+					JOptionPane.showMessageDialog(null, "No hay ningún gasto para borrar", "Aviso", JOptionPane.WARNING_MESSAGE);
+					return;
+				}
+				Gasto ultimo = gestion.getListaGastos().get(gestion.getListaGastos().size() - 1);
+				int opcion = JOptionPane.showConfirmDialog(null, "¿Borrar el gasto \"" + ultimo.getConcepto() + "\" de " + String.format("%.2f", ultimo.getPrecio()) + "?", "Borrar gasto", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+				if (opcion != JOptionPane.YES_OPTION) {
+					return;
+				}
+				//lo borramos de la BD y de la gestion
+				gestorBD.borrarGasto(ultimo.getId());
+				gestion.getListaGastos().remove(ultimo);
+				
+				//actualizamos los 3 labels del resumen
+				gastado.setText("Gastado: " + String.format("%.2f", gestion.getTotalGastado()));
+				restante.setText("Restante: " + String.format("%.2f", gestion.getRestante()));
+				pintarRestante(restante);
+				porcentaje.setText("Porcentaje: " + String.format("%.2f", gestion.getPorcentajeRestante()));
+			}
+		});
 		
 		//HILO: boton para sumar lo gastado en todos los meses y barra para ver como avanza
 		JButton botonAnalizar = new JButton("Analizar historial");

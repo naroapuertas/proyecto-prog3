@@ -93,7 +93,7 @@ public class GestorBDFinanzas {
 	public void insertarGasto(Gasto gasto, int idPresupuesto) {
 		String sqlInsertar = "INSERT INTO GASTO (CONCEPTO, TIPO, PRECIO, FECHA, ES_FIJO, ID_PRESUPUESTO) VALUES (?, ?, ?, ?, ?, ?);";
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-				PreparedStatement pstmt = con.prepareStatement(sqlInsertar)) {
+				PreparedStatement pstmt = con.prepareStatement(sqlInsertar, Statement.RETURN_GENERATED_KEYS)) {
 
 			pstmt.setString(1, gasto.getConcepto());
 			pstmt.setString(2, gasto.getTipo().name());
@@ -103,6 +103,12 @@ public class GestorBDFinanzas {
 			pstmt.setInt(6, idPresupuesto);
 
 			pstmt.executeUpdate();
+			//recogemos el ID que ha generado la BD y se lo ponemos al gasto (hace falta para poder borrarlo luego)
+			ResultSet claves = pstmt.getGeneratedKeys();
+			if (claves.next()) {
+				gasto.setId(claves.getInt(1));
+			}
+			claves.close();
 
 		} catch (SQLException e) {
 			System.err.println("Error al insertar gasto: " + e.getMessage());
@@ -126,6 +132,7 @@ public class GestorBDFinanzas {
 				boolean esFijo = rs.getInt("ES_FIJO") == 1;
 
 				Gasto g = new Gasto(concepto, tipo, precio, fecha, esFijo);
+				g.setId(rs.getInt("ID"));
 				gastos.add(g);
 			}
 			rs.close();
