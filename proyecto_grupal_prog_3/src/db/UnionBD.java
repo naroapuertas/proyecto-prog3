@@ -270,6 +270,34 @@ public class UnionBD {
 			return -1;
 		}
 		
+		public double obtenerCantidadPresupuesto(int idPresupuesto) {
+			String sql = "SELECT CANTIDAD FROM PRESUPUESTO WHERE ID = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, idPresupuesto);
+				try (ResultSet rs = ps.executeQuery()) {
+					if (rs.next()) {
+						return rs.getDouble("CANTIDAD");
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al obtener cantidad presupuesto: " + e.getMessage());
+			}
+			return 0;
+		}
+		
+		public void actualizarPresupuesto(int idPresupuesto, double nuevaCantidad) {
+			String sql = "UPDATE PRESUPUESTO SET CANTIDAD = ? WHERE ID = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setDouble(1, nuevaCantidad);
+				ps.setInt(2, idPresupuesto);
+				ps.executeUpdate();
+			} catch (SQLException e) {
+				System.err.println("Error al actualizar presupuesto: " + e.getMessage());
+			}
+		}
+		
+		
+		
 		
 	
 	
