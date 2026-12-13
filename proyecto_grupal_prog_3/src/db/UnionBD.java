@@ -3,6 +3,8 @@ package db;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -82,6 +84,22 @@ public class UnionBD {
 				st.execute(sqlActividad);
 			} catch (SQLException e) {
 				System.err.println("Error al crear las tablas: " + e.getMessage());
+			}
+		}
+		
+		/// 1. SECCION USUARIOS (Registro, Login y Salud Mental)
+		
+
+		public boolean existeUsuario(String nombreUsuario) {
+			String sql = "SELECT ID FROM USUARIO WHERE NOMBRE_USUARIO = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setString(1, nombreUsuario);
+				try (ResultSet rs = ps.executeQuery()) {
+					return rs.next();
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al comprobar usuario: " + e.getMessage());
+				return false;
 			}
 		}
 	
