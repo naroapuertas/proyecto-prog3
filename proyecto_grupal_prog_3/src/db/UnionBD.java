@@ -73,6 +73,16 @@ public class UnionBD {
 					+ "IMPACTO INTEGER NOT NULL, "
 					+ "FECHA TEXT NOT NULL, "
 					+ "FOREIGN KEY (ID_USUARIO) REFERENCES USUARIO(ID) ON DELETE CASCADE);";
+			
+			try (Connection con = conectar(); Statement st = con.createStatement()) {
+				st.execute(sqlUsuario);
+				st.execute(sqlTarea);
+				st.execute(sqlPresupuesto);
+				st.execute(sqlGasto);
+				st.execute(sqlActividad);
+			} catch (SQLException e) {
+				System.err.println("Error al crear las tablas: " + e.getMessage());
+			}
 		}
 	
 	
