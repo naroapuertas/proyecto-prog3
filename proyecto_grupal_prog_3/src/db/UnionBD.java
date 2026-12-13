@@ -1,6 +1,9 @@
 package db;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -100,6 +103,34 @@ public class UnionBD {
 			} catch (SQLException e) {
 				System.err.println("Error al comprobar usuario: " + e.getMessage());
 				return false;
+			}
+		}
+		
+		public boolean registrarUsuario(String nombreUsuario, String contrasena) {
+			String sql = "INSERT INTO USUARIO (NOMBRE_USUARIO, CONTRASENA, SALUD_MENTAL) VALUES (?, ?, ?);";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setString(1, nombreUsuario);
+				ps.setString(2, cifrarContrasena(contrasena));
+				ps.setInt(3, SALUD_MENTAL_INICIAL);
+				ps.executeUpdate();
+				return true;
+			} catch (SQLException e) {
+				System.err.println("Error al registrar usuario: " + e.getMessage());
+				return false;
+			}
+		}
+
+		private String cifrarContrasena(String contrasena) { //generado con IA
+			try {
+				MessageDigest md = MessageDigest.getInstance("SHA-256");
+				byte[] bytes = md.digest(contrasena.getBytes(StandardCharsets.UTF_8));
+				StringBuilder sb = new StringBuilder();
+				for (byte b : bytes) {
+					sb.append(String.format("%02x", b));
+				}
+				return sb.toString();
+			} catch (NoSuchAlgorithmException e) {
+				return contrasena;
 			}
 		}
 	
