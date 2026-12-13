@@ -4,6 +4,8 @@ import java.io.File;
 import java.time.LocalDate;
 import java.util.List;
 
+import domain.Gasto;
+import domain.Gasto.TipoGasto;
 import domain.Tarea;
 import domain.Usuario;
 
@@ -48,6 +50,24 @@ public class MainBD {
 		System.out.println("Tareas tras borrar una: " + gestor.obtenerTareas(u.getId()).size() + "\n");
 		
 		/// PRUEBA 3: FINANZAS (Presupuesto y gastos del usuario)
+		gestor.insertarPresupuesto("2026-12", 500.0, u.getId());
+		int idPres = gestor.obtenerIdPresupuesto("2026-12", u.getId());
+
+		Gasto g1 = new Gasto("Compra supermercado", TipoGasto.COMIDA, 45.50, LocalDate.now(), false);
+		Gasto g2 = new Gasto("Abono transporte", TipoGasto.TRANSPORTE, 20.00, LocalDate.now(), true);
+		gestor.insertarGasto(g1, idPres);
+		gestor.insertarGasto(g2, idPres);
+
+		List<Gasto> gastos = gestor.obtenerGastos(idPres);
+		System.out.println("Presupuesto 2026-12: " + gestor.obtenerCantidadPresupuesto(idPres) + " EUR | Gastos (" + gastos.size() + "):");
+		for (Gasto g : gastos) {
+			System.out.println(" - [" + g.getId() + "] " + g.getConcepto() + ": " + g.getPrecio() + " EUR");
+		}
+
+		gestor.borrarGasto(g2.getId());
+		System.out.println("Gastos tras borrar uno: " + gestor.obtenerGastos(idPres).size() + "\n");
+		
+		/// PRUEBA 4: BIENESTAR (Actividades del usuario)
 	}
 
 }
