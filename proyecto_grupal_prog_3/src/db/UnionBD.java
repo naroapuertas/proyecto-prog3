@@ -173,7 +173,7 @@ public class UnionBD {
 		
 		
 		
-		/// 1. SECCION ACADEMICA (Tareas)
+		/// 2. SECCION ACADEMICA (Tareas)
 		public void insertarTarea(Tarea t, int idUsuario) {
 			String sql = "INSERT INTO TAREA (ID_USUARIO, ASIGNATURA, NOMBRE, FECHA_LIMITE, NIVEL_ESTRES, COMPLETADA) VALUES (?, ?, ?, ?, ?, ?);";
 			try (Connection con = conectar();
@@ -230,6 +230,18 @@ public class UnionBD {
 			}
 		}
 		
+		
+		public void borrarTarea(long idTarea) {
+			String sql = "DELETE FROM TAREA WHERE ID = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setLong(1, idTarea);
+				ps.executeUpdate();
+			} catch (SQLException e) {
+				System.err.println("Error al borrar tarea: " + e.getMessage());
+			}
+		}
+		
+		/// 3. SECCION FINANZAS (Presupuestos y Gastos)
 		
 		
 	
