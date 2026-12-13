@@ -10,6 +10,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import domain.Tarea;
 import domain.Usuario;
@@ -191,6 +194,29 @@ public class UnionBD {
 			} catch (SQLException e) {
 				System.err.println("Error al insertar tarea: " + e.getMessage());
 			}
+		}
+		
+		public List<Tarea> obtenerTareas(int idUsuario) {
+			List<Tarea> lTareas = new ArrayList<>();
+			String sql = "SELECT ID, ASIGNATURA, NOMBRE, FECHA_LIMITE, NIVEL_ESTRES, COMPLETADA FROM TAREA WHERE ID_USUARIO = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, idUsuario);
+				try (ResultSet rs = ps.executeQuery()) {
+					while (rs.next()) {
+						Tarea t = new Tarea(
+								rs.getString("ASIGNATURA"),
+								rs.getString("NOMBRE"),
+								LocalDate.parse(rs.getString("FECHA_LIMITE")),
+								rs.getInt("NIVEL_ESTRES"));
+						t.setId(rs.getLong("ID"));
+						t.setCompletada(rs.getInt("COMPLETADA") == 1);
+						lTareas.add(t);
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al obtener tareas: " + e.getMessage());
+			}
+			return lTareas;
 		}
 		
 		
