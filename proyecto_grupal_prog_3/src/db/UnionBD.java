@@ -11,9 +11,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import domain.Actividad;
 import domain.Gasto;
 import domain.Gasto.TipoGasto;
 import domain.Tarea;
@@ -370,6 +372,49 @@ public class UnionBD {
 		}
 		
 		/// 4. SECCION BIENESTAR (Actividades)
+		public void insertarActividad(Actividad actividad, int idUsuario) {
+			String sql = "INSERT INTO ACTIVIDAD (ID_USUARIO, NOMBRE, CATEGORIA, IMPACTO, FECHA) VALUES (?, ?, ?, ?, ?);";
+			try (Connection con = conectar();
+					PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+				ps.setInt(1, idUsuario);
+				ps.setString(2, actividad.getNombre());
+				ps.setString(3, actividad.getCategoria());
+				ps.setInt(4, actividad.getImpactoBienestar());
+				ps.setString(5, actividad.getFecha().toString());
+				ps.executeUpdate();
+
+				try (ResultSet rs = ps.getGeneratedKeys()) {
+					if (rs.next()) {
+						actividad.setId(rs.getInt(1));
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al insertar actividad: " + e.getMessage());
+			}
+		}
+		
+		
+		public List<Actividad> obtenerActividades(int idUsuario) {
+			List<Actividad> lista = new ArrayList<>();
+			String sql = "SELECT ID, NOMBRE, CATEGORIA, IMPACTO, FECHA FROM ACTIVIDAD WHERE ID_USUARIO = ? ORDER BY FECHA;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, idUsuario);
+				try (ResultSet rs = ps.executeQuery()) {
+					while (rs.next()) {
+						Actividad a = new Actividad(
+								rs.getString("NOMBRE"),
+								rs.getString("CATEGORIA"),
+								rs.getInt("IMPACTO"),
+								LocalDateTime.parse(rs.getString("FECHA")));
+						a.setId(rs.getInt("ID"));
+						lista.add(a);
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al obtener actividades: " + e.getMessage());
+			}
+			return lista;
+		}
 		
 		
 		
