@@ -155,6 +155,21 @@ public class UnionBD {
 			}
 			return null;
 		}
+		
+		public void actualizarSaludMental(int idUsuario, int saludMental) {
+			String sql = "UPDATE USUARIO SET SALUD_MENTAL = ? WHERE ID = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, saludMental);
+				ps.setInt(2, idUsuario);
+				ps.executeUpdate();
+			} catch (SQLException e) {
+				System.err.println("Error al actualizar salud mental: " + e.getMessage());
+			}
+		}
+		
+		
+		
+		/// 1. SECCION ACADEMICA (Tareas)
 	
 	
 
