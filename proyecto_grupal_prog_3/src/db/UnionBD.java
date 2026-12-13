@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import domain.Gasto;
+import domain.Gasto.TipoGasto;
 import domain.Tarea;
 import domain.Usuario;
 
@@ -334,6 +335,41 @@ public class UnionBD {
 				System.err.println("Error al insertar gasto: " + e.getMessage());
 			}
 		}
+		
+		public List<Gasto> obtenerGastos(int idPresupuesto) {
+			List<Gasto> gastos = new ArrayList<>();
+			String sql = "SELECT ID, CONCEPTO, TIPO, PRECIO, FECHA, ES_FIJO FROM GASTO WHERE ID_PRESUPUESTO = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, idPresupuesto);
+				try (ResultSet rs = ps.executeQuery()) {
+					while (rs.next()) {
+						Gasto g = new Gasto(
+								rs.getString("CONCEPTO"),
+								TipoGasto.valueOf(rs.getString("TIPO")),
+								rs.getDouble("PRECIO"),
+								LocalDate.parse(rs.getString("FECHA")),
+								rs.getInt("ES_FIJO") == 1);
+						g.setId(rs.getInt("ID"));
+						gastos.add(g);
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al obtener gastos: " + e.getMessage());
+			}
+			return gastos;
+		}
+		
+		public void borrarGasto(int idGasto) {
+			String sql = "DELETE FROM GASTO WHERE ID = ?;";
+			try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setInt(1, idGasto);
+				ps.executeUpdate();
+			} catch (SQLException e) {
+				System.err.println("Error al borrar gasto: " + e.getMessage());
+			}
+		}
+		
+		/// 4. SECCION BIENESTAR (Actividades)
 		
 		
 		
