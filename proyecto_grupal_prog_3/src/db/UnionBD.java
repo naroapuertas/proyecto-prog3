@@ -11,6 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import domain.Tarea;
 import domain.Usuario;
 
 public class UnionBD {
@@ -170,6 +171,30 @@ public class UnionBD {
 		
 		
 		/// 1. SECCION ACADEMICA (Tareas)
+		public void insertarTarea(Tarea t, int idUsuario) {
+			String sql = "INSERT INTO TAREA (ID_USUARIO, ASIGNATURA, NOMBRE, FECHA_LIMITE, NIVEL_ESTRES, COMPLETADA) VALUES (?, ?, ?, ?, ?, ?);";
+			try (Connection con = conectar();
+					PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+				ps.setInt(1, idUsuario);
+				ps.setString(2, t.getAsignatura());
+				ps.setString(3, t.getNombre());
+				ps.setString(4, t.getFechaLimite().toString());
+				ps.setInt(5, t.getNivelEstres());
+				ps.setInt(6, t.isCompletada() ? 1 : 0);
+				ps.executeUpdate();
+
+				try (ResultSet rs = ps.getGeneratedKeys()) {
+					if (rs.next()) {
+						t.setId(rs.getLong(1));
+					}
+				}
+			} catch (SQLException e) {
+				System.err.println("Error al insertar tarea: " + e.getMessage());
+			}
+		}
+		
+		
+		
 	
 	
 
