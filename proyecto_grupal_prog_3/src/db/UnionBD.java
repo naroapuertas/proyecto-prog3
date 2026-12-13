@@ -28,6 +28,15 @@ public class UnionBD {
 			}
 			return con;
 		}
+		
+		/// Crea todas las tablas de la aplicacion en orden (primero USUARIO por las claves ajenas)
+		public void crearTablas() {
+			String sqlUsuario = "CREATE TABLE IF NOT EXISTS USUARIO ("
+					+ "ID INTEGER PRIMARY KEY AUTOINCREMENT, "
+					+ "NOMBRE_USUARIO TEXT NOT NULL UNIQUE, "
+					+ "CONTRASENA TEXT NOT NULL, "
+					+ "SALUD_MENTAL INTEGER NOT NULL DEFAULT 50);";
+		}
 	
 	
 
