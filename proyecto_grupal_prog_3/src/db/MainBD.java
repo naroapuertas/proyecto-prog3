@@ -23,7 +23,7 @@ public class MainBD {
 		
 		GestorBD gestor = new GestorBD();
 		gestor.crearTablas();
-		//System.out.println("=== 1. TABLAS CREADAS CORRECTAMENTE ===\n");
+		System.out.println(" TABLAS CREADAS CORRECTAMENTE \n");
 		
 		
 		/// PRUEBA 1: USUARIOS (Registro, login y salud mental)
@@ -87,7 +87,7 @@ public class MainBD {
 
 		gestor.borrarActividad(a2.getId());
 		System.out.println("Actividades tras borrar una: " + gestor.obtenerActividades(u.getId()).size());
-		//System.out.println("\n=== TODO FUNCIONA CORRECTAMENTE ===");
+		System.out.println("\n TODO FUNCIONA CORRECTAMENTE");
 	}
 
 }
